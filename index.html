@@ -3,37 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <title>Verificador de Conflictos de Horario</title>
-  <link rel="shortcut icon" href="img/REGULVANT ISOTIPO.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!--<header>
-    
-  </header> -->
- <!-- Botón de menú hamburguesa -->
-<button class="menu-toggle" onclick="toggleSidebar()">☰</button>
-
-<!-- Menú lateral -->
-<div id="sidebar" class="sidebar">
-  <!--<a href="javascript:void(0)" class="closebtn" onclick="toggleSidebar()">×</a> -->
-  <a href="regulvant.html">Sobre REGULVANT CODE</a>
-
-  <!-- Puedes agregar más enlaces aquí -->
-</div>
 
 
-  <h2>Gestor de Horarios sin Conflictos</h2>
+  <h2>Time Slot Manager without Conflicts</h2>
 
   <div id="courses"></div>
-  <button onclick="addCourse()">Agregar Curso</button>
-  <button onclick="checkConflicts()">Verificar Conflictos</button>
+  <button onclick="addCourse()">Add Course</button>
+  <button onclick="checkConflicts()">Check Conflicts</button>
 
   <div id="matrix"></div>
   <div id="result"></div>
 
   <script>
     let courseCount = 0;
-    const days = ["Lun", "Mar", "Mié", "Jue", "Vie"];
+    const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
     const hours = ["6-8","8-10", "10-12", "12-14", "14-16", "16-18","18-20"];
 
     function addCourse() {
@@ -43,10 +29,10 @@
       courseDiv.id = `course${courseCount}`;
 
       courseDiv.innerHTML = `
-        <label>Nombre del curso: <input type="text" id="name${courseCount}"></label><br>
-        <label>Seleccione horarios:</label><br>
+        <label>Course Name: <input type="text" id="name${courseCount}"></label><br>
+        <label>Select time slots:</label><br>
         <div id="times${courseCount}">
-          <button onclick="addTimeSelector(${courseCount})">+ Horario</button>
+          <button onclick="addTimeSelector(${courseCount})">+ Time Slot</button>
         </div>
       `;
 
@@ -110,7 +96,7 @@
       }
 
       // Mostrar matriz
-      let html = "<h3>Matriz de Adyacencia</h3><table><tr><th></th>";
+      let html = "<h3>Adjacency Matrix</h3><table><tr><th></th>";
       courses.forEach(c => html += `<th>${c.name}</th>`);
       html += "</tr>";
       for (let i = 0; i < n; i++) {
@@ -126,28 +112,14 @@
       // Verificar si es matriz nula
       const isNull = matrix.flat().every(x => x === 0);
       document.getElementById("result").innerHTML = isNull ?
-        "<p style='color:green'><b> No hay conflictos de horario.</b></p>" :
-        "<p style='color:red'><b> Existen conflictos de horario.</b></p>";
+        "<p style='color:green'><b> There is no time slot conflict.</b></p>" :
+        "<p style='color:red'><b> There is a time slot conflict.</b></p>";
     }
 
-    // Inicializar con un curso
     window.onload = addCourse;
     
   </script>
-  <!-- sidebar-->
-  <script>
-  function toggleSidebar() {
-    const sidebar = document.getElementById("sidebar");
-    if (sidebar.style.width === "250px") {
-      sidebar.style.width = "0";
-    } else {
-      sidebar.style.width = "250px";
-    }
-  }
-</script>
-<footer>
-  <img src="img/REGULVANT COLOR CODE.png">
   
-</footer>
+
 </body>
 </html>
