@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Verificador de Conflictos de Horario</title>
+  <link rel="shortcut icon" href="img/REGULVANT ISOTIPO.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--<header>
+    
+  </header> -->
+ <!-- Botón de menú hamburguesa -->
+<button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+<!-- Menú lateral -->
+<div id="sidebar" class="sidebar">
+  <!--<a href="javascript:void(0)" class="closebtn" onclick="toggleSidebar()">×</a> -->
+  <a href="regulvant.html">Sobre REGULVANT CODE</a>
+
+  <!-- Puedes agregar más enlaces aquí -->
+</div>
+
+
+  <h2>Gestor de Horarios sin Conflictos</h2>
+
+  <div id="courses"></div>
+  <button onclick="addCourse()">Agregar Curso</button>
+  <button onclick="checkConflicts()">Verificar Conflictos</button>
+
+  <div id="matrix"></div>
+  <div id="result"></div>
+
+  <script>
+    let courseCount = 0;
+    const days = ["Lun", "Mar", "Mié", "Jue", "Vie"];
+    const hours = ["6-8","8-10", "10-12", "12-14", "14-16", "16-18","18-20"];
+
+    function addCourse() {
+      const container = document.getElementById("courses");
+      const courseDiv = document.createElement("div");
+      courseDiv.className = "course";
+      courseDiv.id = `course${courseCount}`;
+
+      courseDiv.innerHTML = `
+        <label>Nombre del curso: <input type="text" id="name${courseCount}"></label><br>
+        <label>Seleccione horarios:</label><br>
+        <div id="times${courseCount}">
+          <button onclick="addTimeSelector(${courseCount})">+ Horario</button>
+        </div>
+      `;
+
+      container.appendChild(courseDiv);
+      courseCount++;
+    }
+
+    function addTimeSelector(courseId) {
+      const timeDiv = document.createElement("div");
+
+      const daySelect = document.createElement("select");
+      days.forEach(d => {
+        const option = document.createElement("option");
+        option.value = d;
+        option.textContent = d;
+        daySelect.appendChild(option);
+      });
+
+      const hourSelect = document.createElement("select");
+      hours.forEach(h => {
+        const option = document.createElement("option");
+        option.value = h;
+        option.textContent = h;
+        hourSelect.appendChild(option);
+      });
+
+      timeDiv.appendChild(daySelect);
+      timeDiv.appendChild(hourSelect);
+      document.getElementById(`times${courseId}`).appendChild(timeDiv);
+    }
+
+    function getCourses() {
+      const data = [];
+      for (let i = 0; i < courseCount; i++) {
+        const name = document.getElementById(`name${i}`).value.trim();
+        if (!name) continue;
+        const times = document.querySelectorAll(`#times${i} select`);
+        const schedule = new Set();
+        for (let j = 0; j < times.length; j += 2) {
+          const day = times[j].value;
+          const hour = times[j+1].value;
+          schedule.add(`${day} ${hour}`);
+        }
+        data.push({ name, schedule });
+      }
+      return data;
+    }
+
+    function checkConflicts() {
+      const courses = getCourses();
+      const n = courses.length;
+      const matrix = Array.from({ length: n }, () => Array(n).fill(0));
+
+      for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n; j++) {
+          if (i !== j) {
+            const intersect = [...courses[i].schedule].some(time => courses[j].schedule.has(time));
+            matrix[i][j] = intersect ? 1 : 0;
+          }
+        }
+      }
+
+      // Mostrar matriz
+      let html = "<h3>Matriz de Adyacencia</h3><table><tr><th></th>";
+      courses.forEach(c => html += `<th>${c.name}</th>`);
+      html += "</tr>";
+      for (let i = 0; i < n; i++) {
+        html += `<tr><th>${courses[i].name}</th>`;
+        for (let j = 0; j < n; j++) {
+          html += `<td>${matrix[i][j]}</td>`;
+        }
+        html += "</tr>";
+      }
+      html += "</table>";
+      document.getElementById("matrix").innerHTML = html;
+
+      // Verificar si es matriz nula
+      const isNull = matrix.flat().every(x => x === 0);
+      document.getElementById("result").innerHTML = isNull ?
+        "<p style='color:green'><b> No hay conflictos de horario.</b></p>" :
+        "<p style='color:red'><b> Existen conflictos de horario.</b></p>";
+    }
+
+    // Inicializar con un curso
+    window.onload = addCourse;
+    
+  </script>
+  <!-- sidebar-->
+  <script>
+  function toggleSidebar() {
+    const sidebar = document.getElementById("sidebar");
+    if (sidebar.style.width === "250px") {
+      sidebar.style.width = "0";
+    } else {
+      sidebar.style.width = "250px";
+    }
+  }
+</script>
+<footer>
+  <img src="img/REGULVANT COLOR CODE.png">
+  
+</footer>
+</body>
+</html>

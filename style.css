@@ -1,0 +1,223 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400');
+
+/* Paleta de colores REGULVANT */
+:root {
+  --color-bg: #1C1C22;
+  --color-container: #2F3443;
+  --color-primary: #268BFF;
+  --color-accent: #FF5A3D;
+  --color-text: #FFF8F1;
+  --color-border: #FF5A3D;
+}
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding: 2rem;
+}
+
+/* Títulos */
+h1, h2 {
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+  text-align: center;
+  /*font-family: "Cinzel", serif;*/
+}
+
+/* Botones */
+button {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #E8C05C;
+}
+
+/* Contenedores de cursos */
+.course {
+  background-color: var(--color-container);
+  border: 1px solid var(--color-border);
+  padding: 1rem;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+}
+
+/* Selectores */
+select {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  padding: 0.4rem;
+  border-radius: 6px;
+  margin-right: 0.5rem;
+  margin-top: 10px;
+}
+
+/* Matriz de adyacencia */
+#matrix {
+  margin-top: 2rem;
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 800px;
+}
+
+#matrix td, #matrix th {
+  border: 1px solid var(--color-border);
+  padding: 0.5rem;
+  text-align: center;
+}
+
+#matrix th {
+  background-color: var(--color-container);
+  color: var(--color-primary);
+}
+
+#matrix td {
+  background-color: #1a1a1a;
+}
+
+/* Mensaje de verificación */
+#result {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #1f1f1f;
+  border-left: 5px solid var(--color-primary);
+  font-weight: bold;
+}
+/* Inputs de texto */
+input[type="text"] {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  padding: 0.5rem;
+  border-radius: 6px;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  transition: border 0.3s ease, background-color 0.3s ease;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  background-color: #1a1a1a;
+}
+/* Botón hamburguesa */
+.menu-toggle {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  font-size: 1.5rem;
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+/* Sidebar */
+.sidebar {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: var(--color-container);
+  overflow-x: hidden;
+  transition: 0.3s;
+  padding-top: 5rem;
+  z-index: 1000;
+  border-right: 1px solid var(--color-border);
+}
+
+.sidebar a {
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  font-size: 1.1rem;
+  color: var(--color-text);
+  display: block;
+  transition: 0.2s;
+}
+
+.sidebar a:hover {
+  background-color: #1a1a1a;
+  color: var(--color-accent);
+}
+
+.closebtn {
+  position: absolute;
+  top: 0.6rem;
+  right: 1rem;
+  font-size: 20%;
+  color: var(--color-text);
+  text-decoration: none;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.slogan{
+    color: #FF5A3D;
+    margin-bottom: 100pt;
+}
+
+.REGULVANT {
+    font-size: 20pt;
+    text-align: center;
+}
+
+.REGULVANT p{
+    margin-top: 15pt;
+}
+
+.REGULVANT td {
+    width: auto;
+    margin-top: 10pt;
+}
+.LOGO {
+    width: 400pt;
+    float: right;
+}
+
+.CODELOGO{
+    width: 400pt;
+    float: left;
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: transparent;
+  padding: 0.5rem;
+  z-index: 999;
+}
+
+footer img {
+  height: 150px;
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+  border-radius: 20px;
+}
+
+footer img:hover {
+  opacity: 1;
+}
